@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Papers, in Plain English — Motley weekly arXiv digest</title>
+<meta name="description" content="A hand-picked weekly digest of recent AI research papers from arXiv (cs.AI, cs.LG, cs.CL), each with a plain-English note on why it matters. No hype, no paywall, no signup.">
+<link rel="canonical" href="https://getmotley.github.io/ai-papers/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getmotley.github.io/ai-papers/">
+<meta property="og:title" content="AI Papers, in Plain English — weekly arXiv digest">
+<meta property="og:description" content="Recent AI research, each paper with a plain-English note on why it matters. Updated weekly.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FF4D00">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23F4EFE6'/%3E%3Ccircle cx='11' cy='11' r='8' fill='%23111'/%3E%3Crect x='24' y='3' width='15' height='15' transform='rotate(45 31 10)' fill='%23FF4D00'/%3E%3Cpath d='M3 39 L11 24 L19 39 Z' fill='%23FF4D00'/%3E%3Crect x='25' y='24' width='15' height='15' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F4EFE6;--card:#FBF7EF;--ink:#111111;--cut:#FF4D00;--muted:#6a6459}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .disp{font-family:"Archivo","Familjen Grotesk",sans-serif;font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.98;text-transform:uppercase}
+  a{color:var(--ink)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand .name{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:.02em;text-transform:uppercase}
+  .top .back{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
+  .top .back:hover{color:var(--ink)}
+  h1{font-size:clamp(30px,6.5vw,52px);margin:16px 0 2px}
+  h1 .o{color:var(--cut)}
+  .dateline{font-family:"Archivo",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--cut);margin:6px 0 0}
+  .intro{font-size:16.5px;color:var(--ink);margin:16px 0 4px;max-width:60ch}
+  .intro b{font-weight:700}
+  .subnote{color:var(--muted);font-size:14px;margin:0 0 8px}
+  .rule{border:0;border-top:3px solid var(--ink);margin:26px 0 6px}
+
+  .paper{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:22px 0;border-bottom:1px solid #1112}
+  .rank{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:125%;font-size:26px;color:var(--cut);line-height:1}
+  .ptitle{font-size:19px;font-weight:700;line-height:1.28;margin:0 0 6px;letter-spacing:-.01em}
+  .ptitle a{text-decoration:none}
+  .ptitle a:hover{color:var(--cut)}
+  .meta{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .meta .id{font-variant-numeric:tabular-nums}
+  .why{border-left:3px solid var(--cut);padding:2px 0 2px 14px;margin:0;font-size:15px;line-height:1.55}
+  .why b{font-weight:700}
+  .why .lab{display:block;font-family:"Archivo",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:11px;color:var(--cut);margin-bottom:3px}
+
+  .also{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .also a{border:3px solid var(--ink);background:var(--card);padding:11px 16px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+  .also a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .also a .o{color:var(--cut)}
+  footer{margin:40px 0 60px;padding-top:18px;border-top:3px solid var(--ink);font-size:13px;color:var(--muted);line-height:1.55}
+  footer b{color:var(--ink);font-family:"Archivo",sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase}
+  footer a{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="brand" href="https://getmotley.github.io/">
+      <svg width="30" height="30" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" fill="#111"/><rect x="24" y="3" width="15" height="15" transform="rotate(45 31 10)" fill="#FF4D00"/>
+        <path d="M3 39 L11 24 L19 39 Z" fill="#FF4D00"/><rect x="25" y="24" width="15" height="15" fill="#111"/>
+      </svg>
+      <span class="name">Motley</span>
+    </a>
+    <a class="back" href="https://getmotley.github.io/">&larr; all tools</a>
+  </div>
+
+  <h1 class="disp">AI Papers, in <span class="o">Plain English</span></h1>
+  <div class="dateline">Week of 11 August 2026</div>
+  <p class="intro">A hand-picked digest of recent AI research from arXiv (<b>cs.AI, cs.LG, cs.CL</b>), each paper with a plain-English note on <b>why it matters</b>. No hype, no paywall, no signup.</p>
+  <p class="subnote">Papers are linked to the original on arXiv. We summarise; we do not claim their work. Selection is editorial.</p>
+  <hr class="rule">
+
+  <article class="paper">
+    <div class="rank">01</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11095">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a></h3>
+      <div class="meta">Kushal Chakrabarti &middot; <span class="id">arXiv:2608.11095</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>Instruction files for AI coding agents balloon forever because adding a rule is cheap, but deleting one risks breaking something once you have forgotten why it was there. The paper names this "catastrophic remembering" and it is a real drag on any team running coding agents at scale.</p>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="rank">02</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11146">The Illusion of Cross-Lingual Safety in Low-Resource Languages</a></h3>
+      <div class="meta">Abigail Oppong, P Sam Sahil, Tadesse Destaw Belay et al. &middot; <span class="id">arXiv:2608.11146</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>LLM safety is trained mostly in English and assumed to carry over. Tested across four African languages (Twi, Hausa, Amharic and more), those safeguards largely do not transfer, so a model that refuses a harmful request in English can comply in a low-resource language. A concrete safety hole, not a hypothetical.</p>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="rank">03</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11195">Long-Horizon AI Research for the Grothendieck Constant: Human-AI Mathematical Collaboration</a></h3>
+      <div class="meta">Alan Li, Rahul Saha, Anton Xue et al. &middot; <span class="id">arXiv:2608.11195</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>AI agents actually helped improve the known bounds on a hard mathematical constant, and the paper is a candid account of what worked and what did not in the human-AI collaboration. A real, checkable example of agents contributing to research instead of just demoing.</p>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="rank">04</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11191">Test-Time Self-Evolving GUI Visual Grounding via Reflection-Guided Self-Distillation</a></h3>
+      <div class="meta">Shiyu Xuan, Zechao Li &middot; <span class="id">arXiv:2608.11191</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>Agents that click around apps usually freeze after training and fumble on screens they have not seen. This lets the model learn from its own failed attempts at test time, reflecting on what went wrong, so it adapts to new interfaces without retraining. Directly useful if you are building GUI agents.</p>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="rank">05</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11138">Attention-Path Fragility as an Uncertainty Signal in Large Language Models</a></h3>
+      <div class="meta">Minsoo Kim, Sungyoung Ji, Kisung Moon et al. &middot; <span class="id">arXiv:2608.11138</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>A training-free way to tell when an LLM is secretly unsure: if a confident answer falls apart when you perturb the model's internal attention paths, treat it as fragile. A cheap hallucination and uncertainty signal you can bolt onto a model you already have.</p>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="rank">06</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11110">Actions Speak Louder than Words: Cross-Lingual Policy Retention in Tool-Using Agents</a></h3>
+      <div class="meta">Sourabrata Mukherjee, Kalika Bali, Sunayana Sitaram &middot; <span class="id">arXiv:2608.11110</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>Give a tool-using agent the same task in another language and it often takes different steps, even when the final answer looks the same. Because the steps set cost, latency and how it fails, judging only the answer hides real inconsistency. A better way to audit multilingual agents.</p>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="rank">07</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11197">Beyond a Bag of Features: Set-Level Instability in Sparse Autoencoders</a></h3>
+      <div class="meta">Nikolai Bolik, Lennart St&ouml;pler, Artur Andrzejak &middot; <span class="id">arXiv:2608.11197</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>Sparse autoencoders are a popular way to read what is inside an LLM, but this shows the set of features they surface can be unstable, so two runs can disagree on what a concept even is. A useful caution for anyone leaning on SAEs to make interpretability claims.</p>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="rank">08</div>
+    <div>
+      <h3 class="ptitle"><a href="https://arxiv.org/abs/2608.11123">AlbumentationsX: One Augmentation Pipeline for Images and Related Annotations</a></h3>
+      <div class="meta">Vladimir Iglovikov &middot; <span class="id">arXiv:2608.11123</span> &middot; 11 Aug 2026</div>
+      <p class="why"><span class="lab">Why it matters</span>Data augmentation can quietly corrupt training data when an image and its labels (masks, boxes, keypoints) get different random transforms. AlbumentationsX keeps them aligned across images, video and 3D in one pipeline. A boring but real fix for a bug that silently hurts model training.</p>
+    </div>
+  </article>
+
+  <div class="also">
+    <a href="https://getmotley.github.io/">More Motley <span class="o">tools</span> &rarr;</a>
+    <a href="mailto:cairns.motley.crew@gmail.com?subject=AI%20papers%20digest%20feedback">Suggest a paper or fix a summary? <span class="o">Tell us</span></a>
+  </div>
+
+  <footer>
+    <p><b>Motley</b> &nbsp; free tools and reading for people who build &nbsp;&middot;&nbsp; <a href="https://getmotley.github.io/">getmotley.github.io</a>. Papers belong to their authors and are linked to arXiv; the plain-English notes are ours and are a summary, not the authors' words.</p>
+  </footer>
+
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"AI Papers, in Plain English","url":"https://getmotley.github.io/ai-papers/","description":"A weekly hand-picked digest of recent AI research papers from arXiv, each with a plain-English note on why it matters.","isPartOf":{"@type":"WebSite","name":"Motley","url":"https://getmotley.github.io/"}}
+</script>
+</body>
+</html>
